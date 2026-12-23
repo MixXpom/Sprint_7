@@ -11,10 +11,12 @@ def courier_client():
 
 @pytest.fixture
 def generated_courier():
-    """Создаёт уникального курьера через генератор.
+    """Создаёт уникального курьера через генератор из generator_user.py.
 
-    Возвращает кортеж (login, password, first_name).
-    Автоматически НЕ удаляет курьера — удаление добавишь, когда в API появится ручка удаления.
+    Возвращает словарь с ключами в формате API: login, password, firstName.
     """
-    login, password, first_name = register_new_courier_and_return_login_password()
-    return {"login": login, "password": password, "first_name": first_name}
+    result = register_new_courier_and_return_login_password()
+    assert result, "Генератор вернул пустой список — регистрация курьера не удалась"
+
+    login, password, first_name = result  # распаковка списка из трёх строк
+    return {"login": login, "password": password, "firstName": first_name}
