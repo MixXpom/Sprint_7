@@ -64,8 +64,7 @@ class TestDeliverymanLogin:
     @allure.title("Без каждого обязательного поля запрос возвращает ошибку")
     @pytest.mark.parametrize("missing_field", REQUIRED_FIELDS,
                              ids=[f"без поля {f}" for f in REQUIRED_FIELDS])
-    def test_login_missing_field_fails(self, courier_client: CourierClient,
-                                       generated_courier, missing_field):
+    def test_login_missing_field_fails(self, courier_client: CourierClient, generated_courier, missing_field):
         payload = {
             "login": generated_courier["login"],
             "password": generated_courier["password"],

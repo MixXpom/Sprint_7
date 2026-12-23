@@ -1,4 +1,14 @@
 # Byte-compiled / optimized / DLL files
+.venv/
+
+*.pyc
+allure-results/
+allure-report/
+.env
+.pytest_cache/
+
+
+
 __pycache__/
 *.py[codz]
 *$py.class

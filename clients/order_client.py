@@ -13,6 +13,6 @@ class OrderClient:
         """PUT /api/v1/orders/cancel — отмена заказа (для teardown)."""
         return requests.put(f"{self.base_url}/api/v1/orders/cancel", json={"track": track})
 
-    def show_order(self, payload: dict) -> requests.Response:
+    def show_order(self, **params) -> requests.Response:
         """GET /api/v1/orders — получение списка заказов."""
-        return requests.post(self.order_endpoint, json=payload)
+        return requests.get(self.create_endpoint, params=params)

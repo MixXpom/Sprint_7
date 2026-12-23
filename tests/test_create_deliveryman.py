@@ -1,5 +1,4 @@
 import requests
-import json
 import allure
 import pytest
 from clients.courier_client import CourierClient
