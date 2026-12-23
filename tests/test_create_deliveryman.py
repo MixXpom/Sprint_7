@@ -2,9 +2,9 @@ import requests
 import allure
 import pytest
 from clients.courier_client import CourierClient
-from generator_user import generate_new_courier_data, generate_random_string
+from generator_user import generate_new_courier_data
 
-REQUIRED_FIELDS = ["login", "password", "firstName"]
+REQUIRED_FIELDS = ["login", "password"]
 @allure.feature("Курьеры")
 @allure.story("Создание курьера")
 class TestCreateDeliveryman:
@@ -17,17 +17,17 @@ class TestCreateDeliveryman:
             "password": generated_courier["password"],
         })
 
-        assert response.status_code == 200, (f"Курьер должен быть создан и авторизоваться, получен {response.status_code}. Тело: {response.text}")
-        assert "id" in response.json(), f"В ответе должен быть id курьера, получено: {response.json()}"
+        assert response.status_code == 200
+        assert "id" in response.json()
 
     @allure.title("Нельзя создать двух одинаковых курьеров")
     def test_fail_create_duplicate_deliveryman(self, courier_client: CourierClient, generated_courier): 
         # Первый — успешный
         second = courier_client.create_courier(generated_courier)
 
-        assert second.status_code == 409, (f"Ожидался 409 (конфликт), получен {second.status_code}. Тело: {second.text}")
+        assert second.status_code == 409
         body = second.json()
-        assert body.get("message") == "Этот логин уже используется"
+        assert body.get("message") == "Этот логин уже используется. Попробуйте другой."
 
     @allure.title("Создание курьера с логином, который уже есть, возвращает ошибку")
     def test_fail_create_deliveryman_dublicat_login(self, courier_client: CourierClient, generated_courier):
@@ -35,11 +35,10 @@ class TestCreateDeliveryman:
         payload = {
             "login": generated_courier["login"],
             "password": "another_password",
-            "firstName": "Другое Имя",
         }
         response = courier_client.create_courier(payload)
 
-        assert response.status_code == 409, (f"Ожидался 409 при существующем логине, получен {response.status_code}. Тело: {response.text}")
+        assert response.status_code == 409
     
     @allure.title("Без каждого обязательного поля запрос возвращает ошибку")
     @pytest.mark.parametrize("missing_field", REQUIRED_FIELDS, ids=[f"без поля {f}" for f in REQUIRED_FIELDS])
@@ -49,7 +48,7 @@ class TestCreateDeliveryman:
 
         response = courier_client.create_courier(payload)
 
-        assert response.status_code == 400, (f"Ожидался 400 без поля '{missing_field}', получен {response.status_code}. Тело: {response.text}")
+        assert response.status_code == 400
 
 
     @allure.title("Пустое значение обязательного поля тоже возвращает ошибку")
@@ -60,7 +59,7 @@ class TestCreateDeliveryman:
 
         response = courier_client.create_courier(payload)
 
-        assert response.status_code == 400, (f"Ожидался 400 с пустым полем '{empty_field}', получен {response.status_code}. Тело: {response.text}")
+        assert response.status_code == 400
 
     @allure.title("Успешный запрос возвращает ровно {'ok': true}")
     def test_create_courier_response_body(self, courier_client: CourierClient):
@@ -68,4 +67,12 @@ class TestCreateDeliveryman:
         response = courier_client.create_courier(payload)
 
         assert response.status_code == 201
-        assert response.json() == {"ok": True}
+        assert response.json() == {"ok": True}, f"Тело ответа: {response.json()}"
+    
+    @allure.title("Успешный запрос  ручка создания курьера считает firstName необязательным")
+    def test_empty_first_name_is_accepted(self, courier_client: CourierClient):
+        payload = generate_new_courier_data()
+        payload["firstName"] = ""
+        response = courier_client.create_courier(payload)
+
+        assert response.status_code == 201   

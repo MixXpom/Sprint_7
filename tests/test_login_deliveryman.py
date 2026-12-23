@@ -19,10 +19,10 @@ class TestDeliverymanLogin:
         }
         response = courier_client.login_courier(payload)
 
-        assert response.status_code == 200, (f"Ожидался 200, получен {response.status_code}. Тело: {response.text}")
+        assert response.status_code == 200
         body = response.json()
-        assert "id" in body, f"В ответе должен быть id курьера, получено: {body}"
-        assert isinstance(body["id"], int), f"id должен быть числом, получено: {body['id']!r}"
+        assert "id" in body
+        assert isinstance(body["id"], int)
 
     @allure.title("Неправильный пароль: запрос возвращает ошибку")
     def test_login_wrong_password_fails(self, courier_client: CourierClient, generated_courier):
@@ -32,11 +32,10 @@ class TestDeliverymanLogin:
         }
         response = courier_client.login_courier(payload)
 
-        assert response.status_code == 404, (f"Ожидался 404 при неверном пароле, получен {response.status_code}. Тело: {response.text}")
+        assert response.status_code == 404
         body = response.json()
-        assert "message" in body, f"В ответе должно быть сообщение об ошибке, получено: {body}"
-        assert body.get("message") == "Учетная запись не найдена", (f"Ожидалось сообщение 'Учетная запись не найдена', получено: {body}")
-
+        assert "message" in body
+        assert body.get("message") == "Учетная запись не найдена"
     @allure.title("Неправильный логин: запрос возвращает ошибку")
     def test_login_wrong_login_fails(self, courier_client: CourierClient, generated_courier):
         payload = {
@@ -45,9 +44,9 @@ class TestDeliverymanLogin:
         }
         response = courier_client.login_courier(payload)
 
-        assert response.status_code == 404, (f"Ожидался 404 при неверном логине, получен {response.status_code}. Тело: {response.text}")
+        assert response.status_code == 404
         body = response.json()
-        assert body.get("message") == "Учетная запись не найдена", (f"Ожидалось сообщение 'Учетная запись не найдена', получено: {body}")
+        assert body.get("message") == "Учетная запись не найдена"
 
     @allure.title("Авторизация под несуществующим пользователем возвращает ошибку")
     def test_login_nonexistent_user_fails(self, courier_client: CourierClient):
@@ -57,9 +56,9 @@ class TestDeliverymanLogin:
         }
         response = courier_client.login_courier(payload)
 
-        assert response.status_code == 404, (f"Ожидался 404 для несуществующего пользователя, получен {response.status_code}. Тело: {response.text}")
+        assert response.status_code == 404
         body = response.json()
-        assert body.get("message") == "Учетная запись не найдена", (f"Ожидалось сообщение 'Учетная запись не найдена', получено: {body}")
+        assert body.get("message") == "Учетная запись не найдена"
 
     @allure.title("Без каждого обязательного поля запрос возвращает ошибку")
     @pytest.mark.parametrize("missing_field", REQUIRED_FIELDS,

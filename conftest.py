@@ -1,4 +1,5 @@
 import pytest
+import requests
 
 from clients.courier_client import CourierClient
 from clients.order_client import OrderClient
@@ -16,7 +17,6 @@ def order_client():
 @pytest.fixture
 def generated_courier(courier_client):
     """Создаёт уникального курьера через генератор и удаляет его после теста.
-
     Возвращает словарь с ключами: login, password, firstName.
     """
     result = register_new_courier_and_return_login_password()
@@ -28,8 +28,12 @@ def generated_courier(courier_client):
     yield courier
 
     # Teardown: логинимся, достаём id и удаляем курьера
-    response = courier_client.login_courier({"login": login, "password": password})
-    if response.status_code == 200:
-        courier_id = response.json().get("id")
-        if courier_id:
-            courier_client.delete_courier(courier_id)
+    # Ошибка стенда здесь не должна помечать тест как ERROR.
+    try:
+        response = courier_client.login_courier({"login": login, "password": password})
+        if response.status_code == 200:
+            courier_id = response.json().get("id")
+            if courier_id:
+                courier_client.delete_courier(courier_id)
+    except requests.RequestException:
+        print(f"\n[teardown] Не удалось удалить курьера {login} — стенд недоступен")
