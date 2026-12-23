@@ -14,3 +14,7 @@ class CourierClient:
     def login_courier(self, payload: dict) -> requests.Response:
         """POST /api/v1/courier/login — логин курьера."""
         return requests.post(self.login_endpoint, json=payload)
+
+    def delete_courier(self, courier_id) -> requests.Response:
+        """DELETE /api/v1/courier/{id} — удаление курьера."""
+        return requests.delete(f"{self.base_url}/api/v1/courier/{courier_id}")
