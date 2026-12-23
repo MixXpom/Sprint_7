@@ -4,10 +4,10 @@ import pytest
 from clients.order_client import OrderClient
 
 class TestListOrder:
-    
+
     @allure.title("В теле ответа возвращается список заказов")
     def test_orders_list_returns_list(self, order_client: OrderClient):
-        response = order_client.get_orders_list()
+        response = order_client.show_order()
 
         assert response.status_code == 200, (
             f"Ожидался 200, получен {response.status_code}. Тело: {response.text}"
@@ -21,7 +21,7 @@ class TestListOrder:
 
     @allure.title("Если список не пуст, заказы содержат ключевые поля")
     def test_orders_list_items_structure(self, order_client: OrderClient):
-        response = order_client.get_orders_list()
+        response = order_client.show_order()
 
         assert response.status_code == 200
         orders = response.json()["orders"]

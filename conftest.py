@@ -14,7 +14,7 @@ def order_client():
     return OrderClient()
 
 @pytest.fixture
-def generated_courier():
+def generated_courier(courier_client):
     """Создаёт уникального курьера через генератор и удаляет его после теста.
 
     Возвращает словарь с ключами: login, password, firstName.
