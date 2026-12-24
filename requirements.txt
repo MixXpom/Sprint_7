@@ -1,0 +1,6 @@
+pytest
+requests
+allure-pytest
+python-dotenv
+responses
+pytest-rerunfailures

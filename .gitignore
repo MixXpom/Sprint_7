@@ -1,4 +1,12 @@
 # Byte-compiled / optimized / DLL files
+.venv/
+.venv-1/
+*.pyc
+.env
+.pytest_cache/
+
+
+
 __pycache__/
 *.py[codz]
 *$py.class
