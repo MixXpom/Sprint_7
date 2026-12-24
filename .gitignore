@@ -2,8 +2,6 @@
 .venv/
 
 *.pyc
-allure-results/
-allure-report/
 .env
 .pytest_cache/
 
