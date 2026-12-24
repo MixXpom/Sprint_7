@@ -11,9 +11,3 @@ BASE_PAYLOAD = {
     "comment": "Тестовый заказ",
 }
 
-COLOR_CASES = [
-    pytest.param(["BLACK"], id="один цвет BLACK"),
-    pytest.param(["GREY"], id="один цвет GREY"),
-    pytest.param(["BLACK", "GREY"], id="оба цвета"),
-    pytest.param(None, id="без цвета"),
-]

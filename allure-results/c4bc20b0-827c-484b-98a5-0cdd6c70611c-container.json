@@ -1,0 +1,1 @@
+{"uuid": "9bbf2fe9-bd4a-4bbf-9765-f3cf9af7aee6", "children": ["34947768-ea7e-40c0-895b-215e3eed85c4"], "befores": [{"name": "courier_client", "status": "passed", "start": 1798139020435, "stop": 1798139020435}], "afters": [{"name": "courier_client::<lambda>", "start": 1798139022648}], "start": 1798139020435, "stop": 1798139022648}
