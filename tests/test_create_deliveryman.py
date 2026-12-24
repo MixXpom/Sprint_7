@@ -61,7 +61,7 @@ class TestCreateDeliveryman:
 
         assert response.status_code == 400
 
-    @allure.title("Успешный запрос возвращает ровно {'ok': true}")
+    @allure.title("Успешное создание курьера возвращает ok=true")
     def test_create_courier_response_body(self, courier_client: CourierClient):
         payload = generate_new_courier_data()
         response = courier_client.create_courier(payload)

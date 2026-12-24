@@ -26,11 +26,12 @@ def register_new_courier_and_return_login_password():
     # данные берём из той же функции — без дублирования кода
     payload = generate_new_courier_data()
 
-    response = requests.post('https://qa-scooter.praktikum-services.ru/api/v1/courier', data=payload)
+    response = requests.post('https://qa-scooter.praktikum-services.ru/api/v1/courier', data=payload, timeout=30)
 
     if response.status_code == 201:
-        login_pass.append(payload["login"])
-        login_pass.append(payload["password"])
-        login_pass.append(payload["firstName"])
+        return [payload["login"], payload["password"], payload["firstName"]]
 
-    return login_pass
+        print(f"\n[generator] Попытка {attempt + 1} не удалась: "
+              f"{response.status_code} {response.text}")
+
+    return []
