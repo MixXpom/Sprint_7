@@ -2,7 +2,7 @@ import requests
 
 
 class CourierClient:
-    def __init__(self, base_url: str = "https://qa-scooter.praktikum-services.ru"):
+    def __init__(self, base_url: str = " https://qa-scooter.education-services.ru"):
         self.base_url = base_url
         self.create_endpoint = f"{base_url}/api/v1/courier"
         self.login_endpoint = f"{base_url}/api/v1/courier/login"
